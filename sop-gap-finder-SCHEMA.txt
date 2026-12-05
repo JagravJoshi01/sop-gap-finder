@@ -1,0 +1,30 @@
+# Schema note: SOP gap finder mock data
+
+All data is fictional. Seven CSV files, UTF-8, header row, comma separated, text fields quoted when needed. Timestamps are ISO 8601 with +05:30 (IST).
+
+## Keys
+
+- sops.sop_id (PK), e.g. SOP-01
+- sop_steps.step_id (PK) = sop_id + "-S" + step_no; sop_steps.sop_id -> sops.sop_id
+- threads.thread_id (PK), e.g. A1; threads.sop_id -> sops.sop_id
+- messages.message_id (PK) = thread_id + "-M" + seq; messages.thread_id -> threads.thread_id
+- tickets.ticket_id (PK), e.g. TKT-1001; tickets.slack_thread_id -> threads.thread_id (one ticket per thread, 26 of 26); tickets.sop_id -> sops.sop_id
+- demo_queries.query_id (PK)
+
+## Tables
+
+sops (16 rows): sop_id, title, owner, last_updated, step_count
+sop_steps (54 rows): step_id, sop_id, step_no, text
+threads (26 rows): thread_id, sop_id, channel, city, zone, thread_date, opened_at, closed_at, message_count, closure_note
+messages (105 rows): message_id, thread_id, seq, posted_at, author, author_role, text
+tickets (26 rows): ticket_id, city, zone, sop_id, sop_topic, opened_at, closed_at, resolution_minutes, resolution_summary, status (closed | reopened), reopen_count, slack_thread_id
+demo_queries (7 rows): query_id, query_text
+
+## Notes
+
+- Ticket TKT-1005 (thread A5, the Rs 800 instant adjustment that finance reversed) is the only ticket with status "reopened". Every other ticket is "closed".
+- Ticket opened_at and closed_at match the first and last message of the linked thread. resolution_minutes is the difference.
+- zone is blank where the thread is city-wide (risk flags, onboarding, outage).
+- Rider IDs and names appear only inside message text.
+- The answer key is NOT in these files. Keep it out of the tool.
+- All names, rider IDs, zones and amounts are invented. Nothing describes any real company's process.

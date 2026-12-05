@@ -1,0 +1,28 @@
+# Slack app manifest for the SOP Gap Finder demo.
+# Slack: api.slack.com/apps > Create New App > From a manifest > pick your personal workspace > paste this (YAML tab).
+# No public URL is needed: the bot connects out with Socket Mode.
+display_information:
+  name: SOP Gap Finder
+  description: Ask ops questions. Answers come from SOPs and past cases. Demo with fictional mock data.
+features:
+  bot_user:
+    display_name: SOP Gap Finder
+    always_online: true
+  slash_commands:
+    - command: /ask
+      description: Ask an ops question
+      usage_hint: a rider says his payout is short, what do we do?
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - chat:write.customize
+      - channels:read
+      - channels:history
+      - channels:join
+settings:
+  socket_mode_enabled: true
+  org_deploy_enabled: false
+  token_rotation_enabled: false

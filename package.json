@@ -1,0 +1,41 @@
+{
+  "name": "sop-gap-finder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SOP Gap Finder demo. All data is fictional mock data.",
+  "scripts": {
+    "setup-db": "node scripts/create-tables.js",
+    "load": "node scripts/load-data.js",
+    "reset": "node scripts/load-data.js --reset",
+    "check": "node scripts/check-counts.js",
+    "extract": "node scripts/extract.js",
+    "compare": "node scripts/compare.js",
+    "show": "node scripts/show-deviations.js",
+    "show-steps": "node scripts/show-steps.js",
+    "group": "node scripts/group.js",
+    "gaps": "node scripts/detect-gaps.js",
+    "draft": "node scripts/draft.js",
+    "show-gaps": "node scripts/show-gaps.js",
+    "check-gaps": "node scripts/check-gaps.js",
+    "snapshot": "node scripts/snapshot.js",
+    "restore": "node scripts/restore.js",
+    "check-ask": "node scripts/check-ask.js",
+    "warm-ask": "node scripts/warm-ask.js",
+    "make-google-script": "node scripts/make-apps-script.js",
+    "sync": "node scripts/sync.js",
+    "slack-seed": "node scripts/slack-seed.js",
+    "slack-bot": "node scripts/slack-bot.js",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@slack/bolt": "^5.2.0",
+    "dotenv": "^16.4.5",
+    "next": "^16.5.0",
+    "pg": "^8.13.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xlsx": "^0.18.5"
+  }
+}
